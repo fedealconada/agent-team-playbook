@@ -57,9 +57,9 @@ Conventional commits such as `feat:`, `fix:`, `docs:` and `chore:`. Present tens
 
 ## Keep the playbook current
 
-When working rules, review gates, routines, worktree practices or agent orchestration change, update the matching document in the team's private playbook during the same session. Generalize the lesson before writing it. Exclude secrets, client and project names, internal hosts, identifiers and local paths.
+When working rules, review gates, routines, worktree practices or agent orchestration change, update the matching document in the team's playbook during the same session. Generalize the lesson before writing it. Exclude secrets, client and project names, internal hosts, identifiers and local paths.
 
-Commit the documentation change and tell the user what changed. Before pushing, verify that the origin repository is private. If the visibility check fails or the repository is public, stop and ask. Push only to that private origin.
+Commit the documentation change and tell the user what changed. Decide once whether the playbook is public or private and write it here: [PLAYBOOK_VISIBILITY]. Before pushing, check that the origin repository matches it. If the playbook is public, also review the outgoing diff and commit messages for secrets, personal data and client or project names. If the check fails or anything is doubtful, stop and ask.
 
 ## Commit attribution
 
