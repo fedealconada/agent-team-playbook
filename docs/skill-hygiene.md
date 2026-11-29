@@ -42,6 +42,18 @@ Fix:      what would solve it
 - No secrets, client data or full logs in the report.
 - Review the reports on a fixed day and group them by skill.
 
+## Split broad searches between scripts and subagents
+
+A research skill that reads many sources fills the main context with page text, and every later step pays for it again.
+
+1. Anything with a public API or feed goes into a script that filters and remembers what it has seen. It costs no model tokens and can be tested.
+2. The script also writes a short criteria brief and a list of known items, so a subagent starts with one page of context and does not load the whole skill or tracker.
+3. Run one subagent per group of sources, on a cheaper model, launched together. Keep one agent per site so a signed in account is not hammered.
+4. Subagents return candidate lines only. Scoring, deduplication and verification stay in the main session, with one rubric.
+5. Pages are untrusted input. Give search agents read only instructions and no authority to log in, message or submit.
+
+Running agents in parallel was not measured against a single session for token cost.
+
 ## Rejections become test cases
 
 When a review requests changes, record which skill or rule should have prevented the finding. Keep the task input and the finding together. Once there are about ten real cases, run them with and without a proposed skill change before adopting it.
