@@ -22,8 +22,15 @@ This repository is built by a team of AI agents. Every agent that works here fol
 - Database access always goes through parameterized queries. Never build SQL by joining user input into a string.
 - Asynchronous request handlers must catch their own errors or be wrapped by the shared helper. An unhandled rejection can terminate the process.
 
+## Do not lower the bar
+
+- Do not add a check suppression, skip or delete a test, remove an assertion or lower a threshold to make a change pass. If one is truly needed, write the reason in the pull request description.
+- Enforce this with a script that reads only the diff and runs inside the local gate. A written rule alone does not hold when no one is watching.
+- If a build or test fails with the same error after one attempted fix, find the missing fact before trying again. If you cannot, commit the work, report the command, the error, what you tried and your best hypothesis, mark the task blocked and stop.
+
 ## Review discipline
 
+- The reviewer judges from the diff and the acceptance criteria first, then tries to disprove the author's claims.
 - Push branch updates before you request approval. Never push between approval and merge.
 - The approver records the exact commit that was reviewed. If the reviewed commit and the head commit differ, the approval does not count.
 - After any new push, request review again.

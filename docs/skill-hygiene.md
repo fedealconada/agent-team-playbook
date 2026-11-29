@@ -46,6 +46,10 @@ Fix:      what would solve it
 
 When a review requests changes, record which skill or rule should have prevented the finding. Keep the task input and the finding together. Once there are about ten real cases, run them with and without a proposed skill change before adopting it.
 
+## Remember rejected changes
+
+Keep a short append only list of skill changes that were tried and rejected, with the date, the attempted change and the evidence. Read it before proposing a new change so the same idea is not tested twice. This comes from the rejected changes ledger in `addyosmani/agent-skills` and is not yet tested here.
+
 ## Keep skills short and checkable
 
 - Each step has one goal, a concrete command and a way to check the result.

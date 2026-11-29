@@ -13,6 +13,14 @@ A change that touches both goes to the first lane. When in doubt, take the first
 
 The direct lane also suits work that needs fast iteration with a person, such as design. A person still decides every merge in both lanes.
 
+## What the reviewer receives
+
+Give the reviewer the diff and the acceptance criteria, not the author's conclusion. A reviewer who is told that a change is safe tends to confirm it. Ask for problems, not for a verdict on a claim. The reviewer reads the pull request description after forming its own findings and treats each claim in it as something to disprove.
+
+Accept a piece of evidence only if it could have come out red. A test run can fail. A sentence that says the tests should pass cannot.
+
+The framing follows the doubt driven development skill in `addyosmani/agent-skills`, and the evidence test follows an article on harness engineering by Trackmind. We have not measured the effect.
+
 ## Test scope per role
 
 The author runs the checks that cover the files they changed. The reviewer runs the full suite once on the head to be merged. Running the full suite in both roles doubles the slowest step without adding a control, because the reviewer's run is the one that gates the merge.
