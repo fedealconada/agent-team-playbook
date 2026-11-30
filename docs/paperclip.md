@@ -64,7 +64,7 @@ If you need those, read the upstream documentation for the version you install.
 
 ## Attribute work to the person directing the task
 
-A shared agent account is an execution identity. It does not establish who directed the work. Keep an explicit `Work directed by` entry in the private task description, backed by the human request. This is a workflow convention, not a built in field. Child tasks inherit it unless the human explicitly changes it. Resolve conflicting evidence before assigning human authorship. Autonomous work without an identified human director retains its agent attribution.
+A shared agent account is an execution identity. It does not establish who directed the work. By default the director is the human who created the root task. A `Work directed by` entry in the private task description, backed by a human request, overrides that default. This is a workflow convention, not a built in field. Child tasks inherit the director unless a human explicitly changes it. A task created by an agent or a shared account does not identify a director on its own. Resolve conflicting evidence before assigning human authorship. Autonomous work without an identified human director retains its agent attribution.
 
 Use a verified identity allowlist and set the Git author on each new commit with `git commit --author='NAME <EMAIL>' -F MESSAGE_FILE`. Leave the agent's committer identity and credentials unchanged. Do not modify global or shared repository Git configuration. Preserve third party authors and existing legitimate coauthor trailers. Credit an assistant only when it actually contributed, using its known identity rather than guessing from the orchestration tool.
 
