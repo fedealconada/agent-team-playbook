@@ -47,6 +47,12 @@ The takeaway is to test that you can actually disable an approval rule before yo
 
 On one small shared machine, the Paperclip control plane, the agent sessions and their isolated workspaces all ran on the same four cores as the browser test runner. When the load spiked to about twice the number of cores, the browser tests started failing on random timing-sensitive assertions, and every one of those tests passed when run alone. Give the test runner its own capacity, or raise the timeouts on purpose and keep the number of parallel agent sessions in check.
 
+## Run gates in the foreground
+
+In an unattended run nothing resumes the agent after its turn ends. A reviewer that starts a long test gate in the background and ends its turn to wait for it gets the command killed with the run, and the review is lost. One such failure was also reported as an authentication problem, which sent the human to a sign in flow that was not broken. Check the failed run log and the local login state before asking anyone to sign in again.
+
+Write the rule into the standing instructions of every role that runs gates, because a comment on one task does not carry to the next. Gates run in the foreground, in pieces that fit one tool call. A turn never ends while a started command is still running. Progress goes into a task comment after each long step, so a later run can continue.
+
 ## Secrets stay in the vault
 
 Credentials that agents or the application need live in the orchestrator's vault. They are not pasted into prompts and not committed to the repository. The same reasoning is behind rejecting the companion admin screen above: do not hand a powerful key to another application when the orchestrator can own the setting itself.
