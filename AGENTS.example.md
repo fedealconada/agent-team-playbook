@@ -12,6 +12,7 @@ This repository is built by a team of AI agents. Every agent that works here fol
 4. **Credentials never enter the repository.** No tokens, no environment files, no secrets in code, logs or pull request descriptions. Use `.env.example` with placeholders only.
 5. **One pull request has one purpose.** If a task needs more than about 300 changed lines, split it and say so in the issue.
 6. **Destructive production actions need explicit human approval** unless a documented runbook step covers them.
+7. **Visual pages are designed before they are built.** Every page with a visual interface is first designed in the design canvas, organized by section, and approved before any UI code is written.
 
 ## Engineering standards
 
