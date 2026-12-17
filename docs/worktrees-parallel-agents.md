@@ -36,7 +36,7 @@ git worktree prune
 5. **Do not share mutable state between worktrees.** Local databases, ports, build output and lock files should be per worktree or per task. Pick a port range per agent so two dev servers never bind the same port.
 6. **Install dependencies per worktree.** A shared dependency folder is fast and fragile. A package cache that the package manager owns is fine.
 7. **Expect lock file conflicts.** Parallel branches that both add a dependency will conflict. The second agent to merge rebases and regenerates the lock file instead of editing it by hand.
-8. **Clean up.** Stale worktrees keep branches alive and hide real work. Remove a worktree when its pull request is merged or closed, and prune on a schedule.
+8. **Clean up right after the merge.** Stale worktrees keep branches alive and hide real work. The agent that sees a pull request merged or closed removes its worktree and its local branch in that same session, then prunes. Before removing, it checks that the branch is merged into the main branch and that the folder has no uncommitted changes. It never removes a worktree that another agent is still using, even one that looks idle.
 
 ## Coordination
 
