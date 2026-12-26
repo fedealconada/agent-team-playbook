@@ -10,6 +10,7 @@ This is one team's working setup, not a standard. Every rule below exists becaus
 |---|---|
 | `AGENTS.example.md` | A working rules file you can drop into a repo and edit. Agents read it before they touch code. |
 | `docs/merge-gate-review-bot.md` | How to let agents merge their own work while an independent identity still has to approve it. |
+| `docs/review-by-phase.md` | When to switch pre-merge review off during an MVP phase, what to keep, a fast path for humans, and when to switch review back on. |
 | `docs/ops-routines.md` | Scheduled agent routines, and a small guard that turns silent failures into alerts. |
 | `docs/paperclip.md` | How a self-hosted Paperclip instance governs agents and runs routines, and why changes go upstream instead of into a fork. |
 | `docs/choosing-the-lane.md` | Which changes go through the orchestrated team and which through a direct session, and who runs the full test suite |
@@ -31,6 +32,7 @@ This is one team's working setup, not a standard. Every rule below exists becaus
 9. **Contribute upstream, do not fork your tools.** Patching an installed bundle is wiped by the next update, and a fork turns into a maintenance job. Send the change upstream and use a documented fallback until it ships.
 10. **Keep public and private material apart.** Public docs describe product behavior only. Internal tickets, decisions and infrastructure details live in a private repository, and CI scans for those markers.
 11. **Parallel agents get separate worktrees.** Two agents in one checkout overwrite each other.
+12. **Match review to the phase.** Before there are users, review latency can cost more than it protects. One team dropped pre-merge review in its MVP phase, kept the automated checks, added a weekly audit, and wrote down when review comes back. Rules 1, 2, 6 and 7 describe the gate to restore at that point. See the review by phase document.
 
 ## How to adapt this
 

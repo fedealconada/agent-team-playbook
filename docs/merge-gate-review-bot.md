@@ -2,6 +2,8 @@
 
 Goal: agents merge their own work with no human in the loop, and a second identity still has to approve every change.
 
+This gate fits a product with real users or real money. Before that, see `review-by-phase.md` for why one team switched it off and what it kept.
+
 ## The problem
 
 Merged code on the main branch builds and runs on a production server with elevated privileges. If branch protection requires zero reviews, the only gates between a push and that server are your automated checks.

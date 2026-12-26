@@ -25,4 +25,4 @@ The framing follows the doubt driven development skill in `addyosmani/agent-skil
 
 The author runs the checks that cover the files they changed. The reviewer runs the full suite once on the head to be merged. Running the full suite in both roles doubles the slowest step without adding a control, because the reviewer's run is the one that gates the merge.
 
-If a change has no reviewer, the author runs the full suite.
+If a change has no reviewer, the author runs the full suite. In a phase without pre-merge review, the fast path in `review-by-phase.md` lets a person merge from a direct session as soon as the local checks pass.
