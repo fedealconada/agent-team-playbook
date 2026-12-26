@@ -29,6 +29,27 @@ Record in the decision itself when review comes back: the first real users, or t
 
 The risk is explicit. Merged code still runs on a production server with elevated privileges, so after this change whatever an agent merges runs there without anyone reading it first. Accept that only while the blast radius is small.
 
+## What to change when the product goes to production
+
+Do not switch everything back at once. Tie each change to a trigger and write the triggers into the decision.
+
+**At the first real users:**
+
+1. **Give every agent its own identity.** If agents push with a person's account, the git host cannot tell them apart, and every rule that says only a person may do something, such as bypass or approve, rests on the agents obeying a text. Each agent gets its own account with the narrowest token that works, and each person keeps a separate account.
+2. **Deploy to staging first.** Every merge lands on staging, a smoke test runs there, and only then does production update. Keep a rollback that takes one command and that you have actually run, not only written down.
+3. **Make database migrations reversible.** Expand first and contract in a later release, so a rollback never meets a schema it cannot read. Take a backup and verify it before any migration runs in production.
+4. **Run CI on more than one machine.** Add a second runner or pay for hosted minutes. An urgent fix must never wait behind a saturated queue.
+5. **Alert in minutes, not in a weekly audit.** Errors, downtime and failed payments page someone. Write down who decides to revert and how users hear about an incident. The weekly audit becomes a second line, not the first.
+
+**At the first real money or sensitive personal data:**
+
+1. **Bring back review where a mistake cannot be undone.** Route by risk tier, computed from the diff alone. Documentation, tests and style need no review. Normal code gets an independent agent reviewer plus a random post merge audit. Payments, authentication, personal data, migrations and CI itself need an independent review before merge. Reverting a week later does not refund a wrong charge or recall leaked data.
+2. **Close the fast path.** Main must be green before every merge, for people too. Fund the CI capacity that made the fast path tempting instead.
+3. **Add a merge queue once several pull requests land per hour,** so changes that are each green alone cannot break main together.
+4. **Have the weekly audit report to a person.** A short summary that someone reads every week, not only alerts for serious findings.
+
+The old gate documents are the starting point for this step. That is why the MVP decision keeps them on record instead of deleting them.
+
 ## Wake the agents only for events that need an owner
 
 The team had replaced polling with webhooks that wake the right agent when something happens on a pull request. With no review, only one event still needs an owner: the checks on a pull request finished green, so somebody should merge it. Filter the webhook relay down to that event. Review requests, pushes and other check results then stop waking anyone, which cuts orchestrator runs and runner load. A failed check wakes nobody, because the author sees it on its own pull request.

@@ -10,7 +10,7 @@ This is one team's working setup, not a standard. Every rule below exists becaus
 |---|---|
 | `AGENTS.example.md` | A working rules file you can drop into a repo and edit. Agents read it before they touch code. |
 | `docs/merge-gate-review-bot.md` | How to let agents merge their own work while an independent identity still has to approve it. |
-| `docs/review-by-phase.md` | When to switch pre-merge review off during an MVP phase, what to keep, a fast path for humans, and when to switch review back on. |
+| `docs/review-by-phase.md` | When to switch pre-merge review off during an MVP phase, what to keep, a fast path for humans, and what to change step by step when the product goes to production. |
 | `docs/ops-routines.md` | Scheduled agent routines, and a small guard that turns silent failures into alerts. |
 | `docs/paperclip.md` | How a self-hosted Paperclip instance governs agents and runs routines, and why changes go upstream instead of into a fork. |
 | `docs/choosing-the-lane.md` | Which changes go through the orchestrated team and which through a direct session, and who runs the full test suite |
