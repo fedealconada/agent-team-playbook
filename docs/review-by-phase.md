@@ -64,9 +64,14 @@ When the founders work directly with a coding agent in their own sessions, waiti
 2. **A pre push hook runs that script, but only in clones that opted in.** An install script sets the hooks path and a git config flag. The hook does nothing unless the flag is set, so agent clones are untouched.
 3. **The founders may merge right after the local checks pass.** They still open a pull request and merge it at once. That costs seconds and keeps history and the deploy link intact.
 4. **CI still runs on main after the merge.** If it goes red, fix or revert immediately.
+5. **Their pull requests do not use the shared runner.** A branch name prefix, for example `local/`, makes every pull request job skip. A skipped job never reaches the runner. Prefer the branch name to a label. A label arrives after the pull request opens, so the jobs are already queued, and a run started by an unrelated label can hide a failed check.
+
+The checks that the local script leaves out, such as browser tests, then run for the first time on main, at the same time as the deploy. Run them locally when the change touches a screen.
 
 On a repository with branch rules, required checks usually count only when the CI integration reports them. Checks run on a laptop do not count, so the founders need a bypass on the rules. If the agents push with one of the founders' accounts, the host cannot tell the founder from the agents. The bypass then rests on a written rule, agents never use it, and not on a mechanism. Say so in the rules file.
 
 ## A single runner is a single point of failure
 
 Moving every job to one self hosted machine removes the bill for hosted minutes, but every queue now waits on that machine. A database timeout under load fails a check that has nothing to do with the change. Plan a second runner or a fallback before the team grows.
+
+Do not let finished work hold the queue. When a pull request closes, its waiting runs are useless, so cancel them. A workflow that also starts on the closed event, joins the same concurrency group and skips all its jobs does this without using the runner. Key the group by pull request number. After a merge the ref of that event can be the main branch, and a group keyed by ref would then cancel the runs of main.
