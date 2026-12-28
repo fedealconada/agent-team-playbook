@@ -79,3 +79,13 @@ Before merging, verify that new work commits match the task attribution. Use a n
 Apply the convention to both delegating and implementing agents, then to the independent review instructions. Read and back up each existing instruction file before editing. Use the current instruction revision in the update to avoid overwriting concurrent changes, then read it back and compare the exact content. Sessions already running must reload their instructions before committing or merging. A policy in instructions is not an automated enforcement hook and does not prove every active session has loaded it.
 
 If an instruction update requires instance administrator access, report which roles remain unchanged and request authorized access. Do not work around that permission check. If the command line client omits the revision parameter required by the server, use the supported API with the same credential and explicit base revision. Keep secrets out of command arguments and output.
+
+## Claim a task before starting it
+
+Nobody starts a task without claiming it first, human or agent. A task that two parties believe is free can end up implemented twice.
+
+- An agent claims a task through the orchestrator when its run checks the task out. Do not work around that checkout.
+- A human who works from a local session has no automatic claim. Before the session starts, assign the task to the human who directs it and set it to in progress. Add a short comment that says what the session will do.
+- Do this for every task, including small ones. Nobody else can tell a quick fix from a long one.
+- When the work is done, close the task with the evidence, or hand the remaining part to someone else with a comment that says what is left.
+- If the command line client cannot assign a task to a human, use the supported API with the same credential. Keep the credential out of command arguments and output.
