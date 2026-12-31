@@ -86,6 +86,8 @@ Nobody starts a task without claiming it first, human or agent. A task that two 
 
 - An agent claims a task through the orchestrator when its run checks the task out. Do not work around that checkout.
 - A human who works from a local session has no automatic claim. Before the session starts, assign the task to the human who directs it and set it to in progress. Add a short comment that says what the session will do.
+- If the work has no task yet, create one first, already assigned and in progress. Work that starts in a local conversation is the easiest to leave unrecorded.
+- Name the task in the pull request, so that each one leads to the other.
 - Do this for every task, including small ones. Nobody else can tell a quick fix from a long one.
 - When the work is done, close the task with the evidence, or hand the remaining part to someone else with a comment that says what is left.
 - If the command line client cannot assign a task to a human, use the supported API with the same credential. Keep the credential out of command arguments and output.
