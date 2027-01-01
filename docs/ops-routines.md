@@ -56,6 +56,16 @@ export LLM_API_KEY="set-this-from-your-secret-store"
 cat /tmp/llm-guard/status.json
 ```
 
+## Ad hoc analysis on a production host
+
+A real failure shaped like this started the rule. An agent counted visits in an access log on a small production server. One command hung and kept growing until the server ran out of memory. Database queries started to time out and the site failed on and off for almost half an hour.
+
+- **Set a hard limit before you start.** On Linux with systemd, `systemd-run --scope -p MemoryMax=200M -p MemorySwapMax=0 -p RuntimeMaxSec=300 <command>` kills only that job when it goes past the limit.
+- **Keep the script in a file.** In a shell, a heredoc after a pipe replaces the piped data, so the script reads nothing. An interpreter that receives the data with no script tries to load all of it as source code.
+- **Read line by line.** Keep counters, not records.
+- **Check for leftovers.** After a dropped connection, confirm that nothing you started is still running.
+- **Test the documented command as written.** A runbook that nobody has run is a guess.
+
 ## Other guards worth having
 
 Any dependency that can fail without an error page deserves one:

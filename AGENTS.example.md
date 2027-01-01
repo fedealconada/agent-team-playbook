@@ -13,6 +13,7 @@ This repository is built by a team of AI agents. Every agent that works here fol
 5. **One pull request has one purpose.** If a task needs more than about 300 changed lines, split it and say so in the issue.
 6. **Destructive production actions need explicit human approval** unless a documented runbook step covers them.
 7. **Visual pages are designed before they are built.** Every page with a visual interface is first designed in the design canvas, organized by section, and approved before any UI code is written. Keep one canvas per product and organize it in named pages (for example website, branding, application screens) and add each new design to its page, creating the page if needed, instead of creating a new canvas per screen.
+8. **Ad hoc analysis on a production host runs with a memory and time limit.** Read the input line by line and never load a whole log into memory. If the job is killed, fix the job and keep the limit. See `docs/ops-routines.md`.
 
 ## Engineering standards
 
